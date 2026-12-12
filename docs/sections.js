@@ -36,19 +36,21 @@ function renderSection(lang,work,requested){
  page.innerHTML=section(still('artist/evgeniy-with-work.jpg',t.portrait),'<p class="eyebrow">'+t.nav[0]+'</p><h1>'+a.name+'</h1>'+paras([a.lead]),'intro')+
  section(still('artist/berlin-process.jpg',t.process),head(a.practiceTitle)+paras(a.practice))+
  section(still('artist/windowsill.jpg',t.window),head(a.workTitle)+paras(a.work),'reverse')+
- '<section class="last-copy">'+head(a.materialsTitle)+'<div class="cols">'+(lang==='en'?englishColumns:a.materials.map(p=>[p])).map(c=>'<div>'+paras(c)+'</div>').join('')+'</div></section><footer>© 2026 EVGENIY SHMUKLER</footer>';
+ '<section class="last-copy">'+head(a.materialsTitle)+'<div class="cols">'+(lang==='en'?englishColumns:a.materials.map(p=>[p])).map(c=>'<div>'+paras(c)+'</div>').join('')+'</div></section>';
  }else if(key==='exhibitions'){
  const paragraphs=h.paragraphs.slice();
  const last=paragraphs.length-1;
  for(const piece of works.filter(piece=>piece.exhibition)){
    const title=piece.title[lang];
-   const link='<a class="work-reference" href="?lang='+lang+'&amp;work='+piece.slug+'"><bdi>'+title+'</bdi></a>';
+   const link='<a class="work-reference" href="work/'+piece.slug+'/?lang='+lang+'"><bdi>'+title+'</bdi></a>';
    paragraphs[last]=paragraphs[last].replace(title,()=>link);
  }
  const historyCopy=paras(paragraphs).replaceAll('International Exhibition Complex Art-space','<bdi>International Exhibition Complex Art-space</bdi>').replaceAll('Art-space','<span class="unbroken">Art-space</span>');
+ const viewsLabel={ru:'Виды экспозиции',en:'Installation views',he:'מראות התצוגה'}[lang];
+ const views='<section class="exhibition-views" aria-label="'+viewsLabel+'">'+head(viewsLabel)+'<div class="views-grid">'+['room-03','room-04','room-05','portrait'].map(f=>'<img loading="lazy" decoding="async" src="exhibition/'+f+'.jpg" alt="'+t.photo+'">').join('')+'</div></section>';
  const channel={ru:'Автор популярного Telegram-канала',en:'Author of the popular Telegram channel',he:'כותבת ערוץ הטלגרם הפופולרי'}[lang];
  const channelLink='<p class="channel">'+channel+' <a href="https://t.me/zhertva_gedonizma"><bdi>«Жертва гедонизма»</bdi></a>.</p>';
- page.innerHTML='<div class="exhibition-story"><section class="exhibition-opening"><p class="eyebrow">'+t.nav[2]+'</p><div class="prose"><h1>'+h.title+'</h1>'+historyCopy+'</div><div class="room-film">'+media('the-room','the-room-frame',u.room)+head(u.room)+paras([u.roomText])+'</div></section>'+
+ page.innerHTML='<div class="exhibition-story"><section class="exhibition-opening"><p class="eyebrow">'+t.nav[2]+'</p><div class="prose"><h1>'+h.title+'</h1>'+historyCopy+'</div><div class="room-film">'+media('the-room','the-room-frame',u.room)+head(u.room)+paras([u.roomText])+'</div></section>'+views+
  '<section class="exhibition-response"><div class="prose">'+head(u.critic)+'<p class="critic-name">'+t.critic+'</p>'+paras([u.criticText])+channelLink+'</div>'+media('karina-argo','room-06',u.critic)+'</section></div>';
  }else{
  page.innerHTML='<section class="contact-sheet">'+title+'<div class="contact-items"><p class="eyebrow">'+t.mail+'</p><a class="email" href="mailto:seekerom@gmail.com" dir="ltr">seekerom@gmail.com</a><div class="social"><a href="https://wa.me/972586862152" rel="noreferrer" target="_blank">WhatsApp</a><a href="https://t.me/EvgeniyShmukler" rel="noreferrer" target="_blank">Telegram</a></div></div></section>';

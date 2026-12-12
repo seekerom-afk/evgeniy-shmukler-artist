@@ -53,3 +53,7 @@ html[dir=rtl] header .wordmark{margin-right:0;margin-left:auto}
 .work-reference:hover,.work-reference:focus-visible{text-decoration-color:currentColor}
 .work-reference bdi{display:inline}
 @media(max-width:780px){.exhibition-opening .room-film{margin-top:1.4rem}}
+.exhibition-views{margin-top:clamp(3rem,7vw,6rem);padding-top:clamp(2rem,4vw,4rem);border-top:1px solid #d9d9d3}.views-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2vw,28px);align-items:start}.views-grid img{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover}
+@media(max-width:780px){.views-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pager{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:34px;font-size:14px}.pager a{color:#4f4f49;text-underline-offset:4px}.pager+.back{margin-top:14px}
+.site-footer{max-width:1370px;margin:auto;padding:30px clamp(20px,7vw,110px) 40px;color:#666;font-size:.8rem;letter-spacing:.1em}html[dir=rtl] .site-footer{text-align:right}
